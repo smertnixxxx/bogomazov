@@ -103,25 +103,6 @@
   .prompt-box .mono{display:block;margin-bottom:6px;color:var(--accent)}
   .prompt-box code{font-family:var(--serif);font-size:16.5px;color:var(--ink);white-space:pre-wrap}
 
-  /* reference */
-  .ref-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4.5vw,60px)}
-  .pull{font-family:var(--display);font-weight:300;font-size:clamp(22px,3vw,34px);line-height:1.16;letter-spacing:-.01em;margin:0 0 18px;max-width:24ch}
-  .pull b{font-weight:600}
-  .ref-grid p{margin:0 0 15px;max-width:56ch}
-  .facts{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-  .facts b{font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block;color:var(--accent);margin-bottom:2px}
-  .facts span{font-size:16px}
-
-  /* notebook */
-  .nb-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4.5vw,58px);align-items:start}
-  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:16px}
-  ol.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:14px;font-size:16.6px}
-  ol.steps li::before{content:counter(s);font-family:var(--display);font-size:12.5px;color:var(--accent);border:1px solid var(--line);width:24px;height:24px;display:grid;place-items:center}
-  ol.steps b{font-weight:600}
-  .pages{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .pages figure{margin:0}
-  .pages img{width:100%;height:auto;border:1px solid var(--line)}
-  .pages figcaption{font-family:var(--display);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 
   footer{max-width:var(--max);margin:0 auto;padding:clamp(24px,3.4vw,40px) clamp(16px,4vw,40px) 52px;border-top:1px solid var(--line)}
   .foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;font-family:var(--display);font-size:12px;letter-spacing:.06em;color:var(--muted);line-height:1.7}
@@ -140,7 +121,7 @@
     .hero-figure{justify-self:start;max-width:340px;order:-1}
     .an-grid{grid-template-columns:1fr}
     .an-media{position:static}
-    .music-grid,.ref-grid,.nb-grid{grid-template-columns:1fr}
+    .music-grid{grid-template-columns:1fr}
   }
   @media (max-width:720px){
     .bar nav{display:none}
@@ -175,8 +156,6 @@
     <nav aria-label="Розділи">
       <a href="#analysis">Розбір</a>
       <a href="#music">Музика</a>
-      <a href="#ref">Довідка</a>
-      <a href="#notebook">У зошит</a>
     </nav>
     <div class="bar-actions">
       <button class="btn btn-primary" id="copyBtn" type="button">Скопіювати</button>
@@ -283,55 +262,7 @@
   </div>
 </section>
 
-<section id="ref">
-  <div class="sec-head">
-    <h2>Що каже підручник</h2>
-    <span class="sec-note">§ 13, с. 102</span>
-  </div>
-  <div class="ref-grid">
-    <div>
-      <p class="pull">Богомазова називали <b>«українським Пікассо»</b>, і кубофутуризм в Україні починають саме з нього.</p>
-      <p>Кубофутуризмом художник захоплювався з 1913 по 1917 рік. Мистецтвознавці вважають його одним із засновників цієї течії в українському живописі.</p>
-      <p>Картини цього періоду вирізняються чіткою ритмікою кольорів з перевагою синьо-фіолетових відтінків. Саме тому «Монтер» майже монохромний: це не випадковість, а свідомий вибір палітри.</p>
-    </div>
-    <div>
-      <ul class="facts">
-        <li><b>Роки життя</b><span>1880-1930, Київ. Викладав у Київському художньому інституті в 1922-1930 роках.</span></li>
-        <li><b>Теорія</b><span>Трактат «Живопис та елементи» (1913-1914): ритм як основа живопису.</span></li>
-        <li><b>Стиль</b><span>Кубофутуризм: геометрія кубізму плюс енергія руху футуризму.</span></li>
-        <li><b>Поруч на розвороті</b><span>«Дівчинка з обручем» (1913), «Трамвай» (1914), «Правка пил» (1927).</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
 
-<section id="notebook">
-  <div class="sec-head">
-    <h2>Як оформити відповідь</h2>
-    <span class="sec-note">пів сторінки зошита</span>
-  </div>
-  <div class="nb-grid">
-    <ol class="steps">
-      <li><span><b>Шапка.</b> Олександр Богомазов, «Монтер», 1915. Далі одне речення: кубофутуризм, одна з вершин українського авангарду.</span></li>
-      <li><span><b>Що бачите.</b> Електрик на стовпі, погляд знизу, дроти. Головне тут не сюжет, а висота й напруга.</span></li>
-      <li><span><b>Засоби виразності.</b> Сім пунктів: композиція, ритм, лінія, форма, колір, простір, динаміка. По одному реченню на кожен.</span></li>
-      <li><span><b>Музика й висновок.</b> Скрябін, «Прометей», і одне речення «чому». Висновок: картина передає напругу висоти, тому музика тут друга мова, а не прикраса.</span></li>
-    </ol>
-    <div>
-      <div class="pages">
-        <figure>
-          <a href="assets/page-102.jpg" target="_blank" rel="noopener"><img src="assets/page-102.jpg" alt="Сторінка 102 підручника з репродукціями «Дівчинка з обручем» і «Монтер»" width="651" height="957"></a>
-          <figcaption>с. 102</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/page-103.jpg" target="_blank" rel="noopener"><img src="assets/page-103.jpg" alt="Сторінка 103 підручника з репродукціями «Правка пил» і «Трамвай»" width="651" height="957"></a>
-          <figcaption>с. 103</figcaption>
-        </figure>
-      </div>
-      <p class="alt">Сторінки з підручника поруч, щоб було видно джерело. Клік відкриває повний розворот.</p>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="foot-grid">
