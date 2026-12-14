@@ -44,14 +44,7 @@
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   button{font:inherit;color:inherit}
 
-  .bar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .bar-in{max-width:var(--max);margin:0 auto;height:62px;padding:0 clamp(16px,4vw,40px);display:flex;align-items:center;gap:clamp(12px,3vw,32px)}
-  .brand{font-family:var(--display);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-  .bar nav{display:flex;gap:clamp(12px,2vw,26px);margin-left:auto}
-  .bar nav a{border:0;font-family:var(--display);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .bar nav a:hover{color:var(--accent)}
-  .bar-actions{display:flex;gap:8px;margin-left:auto}
-  .bar nav + .bar-actions{margin-left:clamp(12px,2vw,26px)}
+  .foot-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
   .btn{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;padding:9px 13px;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
   .btn:hover{background:var(--ink);color:var(--bg)}
   .btn:active{transform:translateY(1px)}
@@ -60,14 +53,8 @@
 
   .hero{max-width:var(--max);margin:0 auto;padding:clamp(24px,4.4vw,48px) clamp(16px,4vw,40px) clamp(26px,4vw,46px)}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4.5vw,58px);align-items:center}
-  .kicker{font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
   h1{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:-.015em;font-size:clamp(52px,9vw,124px);line-height:.86;margin:0 0 6px}
   .hero-sub{font-family:var(--display);font-weight:300;font-size:clamp(18px,2.2vw,26px);letter-spacing:.01em;margin:0 0 20px;color:var(--muted)}
-  .hero-lede{font-size:clamp(16.5px,1.6vw,19px);max-width:46ch;margin:0 0 26px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  .cta{display:inline-block;font-family:var(--display);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:13px 18px;border:1px solid var(--ink)}
-  .cta:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .mono{font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .hero-figure{margin:0;justify-self:end;width:100%;max-width:430px}
   .hero-figure .frame{background:var(--mat);padding:clamp(10px,2vw,18px);box-shadow:var(--shadow)}
   .hero-figure figcaption{margin-top:12px;font-family:var(--display);font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
@@ -81,7 +68,6 @@
   .an-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:start}
   .an-media{position:sticky;top:86px}
   .an-mat{background:var(--mat);padding:clamp(12px,2vw,22px);box-shadow:var(--shadow)}
-  .an-cap{margin-top:12px;font-family:var(--display);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .an-lede{font-size:clamp(18px,1.9vw,21px);margin:0 0 26px;max-width:56ch}
   .means{margin:0;display:grid;gap:18px}
   .means > div{display:grid;grid-template-columns:150px 1fr;gap:clamp(12px,2vw,24px);align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -99,6 +85,17 @@
   .cues .t{font-family:var(--display);font-size:12.5px;letter-spacing:.06em;color:var(--muted);padding-top:3px}
   .alt{font-size:15.5px;color:var(--muted);margin:20px 0 0;max-width:58ch}
   .alt b{color:var(--ink);font-weight:600}
+  .track{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"play meta" "seek seek";gap:8px 12px;align-items:center;margin:22px 0 0;padding:14px;background:var(--mat);border:1px solid var(--line)}
+  .play{grid-area:play;width:44px;height:44px;border:1px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+  .play:hover{background:var(--ink)}
+  .play::before{content:"";width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
+  .play:hover::before{border-left-color:var(--bg)}
+  .play.is-playing::before{width:10px;height:14px;border:0;border-left:3px solid var(--ink);border-right:3px solid var(--ink);margin-left:0}
+  .play.is-playing:hover::before{border-left-color:var(--bg);border-right-color:var(--bg)}
+  .track-meta{grid-area:meta;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .track-title{font-family:var(--display);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+  .track-time{font-family:var(--display);font-size:12px;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
+  #seek{grid-area:seek;width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
   .prompt-box{border-left:2px solid var(--accent);padding:2px 0 2px 18px;margin:26px 0 0}
   .prompt-box .mono{display:block;margin-bottom:6px;color:var(--accent)}
   .prompt-box code{font-family:var(--serif);font-size:16.5px;color:var(--ink);white-space:pre-wrap}
@@ -133,7 +130,7 @@
   @media print{
     :root{--bg:#fff;--mat:#f3f3f3;--ink:#000;--muted:#444;--line:#bbb;--accent:#000;--accent-ink:#fff;--shadow:none}
     body{font-size:11pt;background:#fff}
-    .bar,.hero-actions,.sec-note,#toast{display:none!important}
+    .foot-actions,#toast{display:none!important}
     .hero{padding:0 0 10pt}
     .hero-grid{grid-template-columns:1fr .55fr;gap:16pt}
     .hero-figure{max-width:210pt}
@@ -150,37 +147,16 @@
 </head>
 <body>
 
-<div class="bar">
-  <div class="bar-in">
-    <span class="brand">Мистецтво, 9 клас, § 13</span>
-    <nav aria-label="Розділи">
-      <a href="#analysis">Розбір</a>
-      <a href="#music">Музика</a>
-    </nav>
-    <div class="bar-actions">
-      <button class="btn btn-primary" id="copyBtn" type="button">Скопіювати</button>
-      <button class="btn" id="printBtn" type="button">Друк</button>
-    </div>
-  </div>
-</div>
-
 <header class="hero">
   <div class="hero-grid">
     <div>
-      <p class="kicker">Розбір однієї картини, за підручником Кондратової</p>
       <h1>Монтер</h1>
       <p class="hero-sub">Олександр Богомазов, 1915 · кубофутуризм</p>
-      <p class="hero-lede">Електрик на високому стовпі серед натягнутих дротів. Готова відповідь для зошита: сім засобів виразності й музика, що тримає цю напругу.</p>
-      <div class="hero-actions">
-        <a class="cta" href="#analysis">До розбору</a>
-        <span class="mono">с. 102</span>
-      </div>
     </div>
     <figure class="hero-figure">
       <div class="frame">
         <img src="assets/monter.jpg" alt="«Монтер» Олександра Богомазова, 1915: фігура електрика на похилому стовпі серед натягнутих дротів, блідо-фіолетове небо, внизу дахи" width="666" height="699">
       </div>
-      <figcaption><span>«Монтер», 1915</span><span>олія</span></figcaption>
     </figure>
   </div>
 </header>
@@ -188,14 +164,12 @@
 <section id="analysis">
   <div class="sec-head">
     <h2>Що і як зроблено</h2>
-    <span class="sec-note">сім засобів виразності</span>
   </div>
   <div class="an-grid">
     <div class="an-media">
       <div class="an-mat">
         <img src="assets/monter.jpg" alt="Репродукція «Монтера»: погляд знизу, стовп іде по діагоналі, дроти ділять небо на трикутники" width="666" height="699">
       </div>
-      <p class="an-cap"><span>Репродукція з підручника</span><span>с. 102</span></p>
     </div>
 
     <div>
@@ -237,7 +211,6 @@
 <section id="music">
   <div class="sec-head">
     <h2>Музика для озвучення</h2>
-    <span class="sec-note">Скрябін, «Прометей»</span>
   </div>
   <div class="music">
     <div class="music-grid">
@@ -245,6 +218,15 @@
         <p class="composer">Олександр Скрябін, 1910</p>
         <h3>Прометей.<br>Поема вогню</h3>
         <p class="why">Довге сходження до кульмінації й «електричне» світло. Скрябін писав цю річ зі світловою партією, тому вона майже буквально озвучує дроти під напругою.</p>
+        <div class="track">
+          <button class="play" id="playBtn" type="button" aria-label="Відтворити трек"></button>
+          <div class="track-meta">
+            <span class="track-title">Електрична напруга</span>
+            <span class="track-time" id="trackTime">0:00 / 0:00</span>
+          </div>
+          <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Перемотування треку">
+        </div>
+        <audio id="audio" src="assets/electrychna-napruha.mp3" preload="metadata"></audio>
         <p class="alt">Інший варіант: <b>Б. Лятошинський, Симфонія № 3</b>, той самий уривок, який підручник пропонує послухати на с. 103.</p>
       </div>
       <div>
@@ -265,6 +247,10 @@
 
 
 <footer>
+  <div class="foot-actions">
+    <button class="btn" id="copyBtn" type="button">Скопіювати відповідь</button>
+    <button class="btn" id="printBtn" type="button">Друк</button>
+  </div>
   <div class="foot-grid">
     <span>Джерело: «Мистецтво», підручник інтегрованого курсу для 9 класу, Л. Г. Кондратова, 2026, § 13, с. 102-103.</span>
     <span>Твір Олександра Богомазова перебуває в суспільному надбанні. Сторінка зроблена для домашньої роботи.</span>
@@ -294,6 +280,7 @@
     "Музика для озвучення: О. Скрябін, «Прометей. Поема вогню» (1910).",
     "Чому саме вона: довге сходження до кульмінації й електричне світло тримають ту саму напругу, що й дроти над головою.",
     "Як слухати: 0:00 тихий містичний акорд і тремоло, напруга тільки збирається; 6:00 поступове підсилення, входять мідні; 18:00 фінальна кульмінація зі світловою партією.",
+    "Записаний трек за цим описом: «Електрична напруга» (є на сторінці).",
     "Інший варіант: Б. Лятошинський, Симфонія № 3 (уривок, який підручник пропонує на с. 103).",
     "",
     "Висновок: у «Монтері» Богомазов передає не сюжет, а напругу висоти, тому музика тут не прикраса, а друга мова картини."
@@ -335,6 +322,55 @@
 
   document.getElementById("printBtn").addEventListener("click", function () {
     window.print();
+  });
+
+  var audio = document.getElementById("audio");
+  var playBtn = document.getElementById("playBtn");
+  var seek = document.getElementById("seek");
+  var timeLabel = document.getElementById("trackTime");
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) { t = 0; }
+    var m = Math.floor(t / 60);
+    var sec = Math.floor(t % 60);
+    return m + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+
+  function paint() {
+    var d = audio.duration || 0;
+    timeLabel.textContent = fmt(audio.currentTime) + " / " + fmt(d);
+    if (d > 0) { seek.value = String((audio.currentTime / d) * 100); }
+  }
+
+  playBtn.addEventListener("click", function () {
+    if (audio.paused) {
+      audio.play().then(function () {
+        playBtn.classList.add("is-playing");
+        playBtn.setAttribute("aria-label", "Пауза");
+      }).catch(function () {});
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener("play", function () {
+    playBtn.classList.add("is-playing");
+    playBtn.setAttribute("aria-label", "Пауза");
+  });
+  audio.addEventListener("pause", function () {
+    playBtn.classList.remove("is-playing");
+    playBtn.setAttribute("aria-label", "Відтворити трек");
+  });
+  audio.addEventListener("ended", function () {
+    playBtn.classList.remove("is-playing");
+    seek.value = "0";
+  });
+  audio.addEventListener("loadedmetadata", paint);
+  audio.addEventListener("timeupdate", paint);
+
+  seek.addEventListener("input", function () {
+    var d = audio.duration || 0;
+    if (d > 0) { audio.currentTime = (Number(seek.value) / 100) * d; paint(); }
   });
 
   var items = document.querySelectorAll(".reveal");
