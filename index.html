@@ -4,325 +4,360 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Богомазов, «Монтер», 1915. Розбір і музика</title>
-<meta name="description" content="Домашня робота з мистецтва, 9 клас: розбір засобів виразності картини Олександра Богомазова «Монтер» (1915) і добір музики для озвучення.">
+<meta name="description" content="Домашня робота з мистецтва, 9 клас: розбір засобів виразності картини Олександра Богомазова «Монтер» (1915) і два варіанти музики для озвучення.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#e9e8e3;
-    --mat:#dcdad3;
-    --ink:#14151a;
-    --muted:#57585f;
-    --line:#c6c4bc;
-    --accent:#2a2fd0;
+    --bg:#eae9e3;
+    --bg-2:#e2e0d8;
+    --mat:#d5d2ea;
+    --ink:#101114;
+    --muted:#5b5c64;
+    --line:#c8c6be;
+    --accent:#1f2be0;
     --accent-ink:#ffffff;
-    --display:"Bahnschrift","DIN Alternate","Arial Narrow",system-ui,sans-serif;
-    --serif:"Charter","Georgia","Times New Roman",serif;
-    --max:1180px;
-    --shadow:0 24px 44px -32px rgba(18,20,26,.5);
+    --display:"Unbounded","Bahnschrift","Arial Narrow",sans-serif;
+    --body:"Onest","Segoe UI",system-ui,sans-serif;
+    --max:1200px;
+    --shadow:0 30px 60px -42px rgba(16,17,20,.55);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#111216;
-      --mat:#1a1c21;
+      --bg:#0f1014;
+      --bg-2:#15171c;
+      --mat:#23243a;
       --ink:#eceae4;
-      --muted:#a3a3aa;
-      --line:#2b2d33;
+      --muted:#a2a2aa;
+      --line:#2a2c33;
       --accent:#8f97ff;
-      --accent-ink:#101116;
-      --shadow:0 24px 44px -32px rgba(0,0,0,.85);
+      --accent-ink:#0f1014;
+      --shadow:0 30px 60px -42px rgba(0,0,0,.9);
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0;background:var(--bg);color:var(--ink);
-    font-family:var(--serif);font-size:17.5px;line-height:1.62;
-    -webkit-font-smoothing:antialiased;hyphens:auto;
+    font-family:var(--body);font-size:17.5px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
   }
   img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
-  a:hover{border-color:var(--accent);color:var(--accent)}
+  a{color:inherit}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   button{font:inherit;color:inherit}
 
-  .foot-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
-  .btn{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;padding:9px 13px;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
-  .btn:hover{background:var(--ink);color:var(--bg)}
-  .btn:active{transform:translateY(1px)}
-  .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(20px,3.6vw,44px) clamp(16px,4vw,40px) clamp(20px,3.4vw,40px);
+    display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,56px);align-items:center;
+  }
+  .hero-meta{
+    font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 clamp(12px,2vw,22px);
+    display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;
+  }
+  .hero-meta b{color:var(--accent);font-weight:600}
+  h1{
+    font-family:var(--display);font-weight:700;text-transform:uppercase;
+    font-size:clamp(54px,10.5vw,140px);line-height:.88;letter-spacing:-.045em;
+    margin:0 0 clamp(12px,1.8vw,22px);
+  }
+  .hero-sub{
+    font-family:var(--display);font-weight:300;font-size:clamp(15px,1.55vw,19px);line-height:1.35;
+    margin:0;max-width:42ch;color:var(--muted);
+  }
+  .hero-art{margin:0;position:relative;justify-self:end;width:100%;max-width:450px}
+  .hero-art .frame{background:var(--mat);padding:clamp(10px,1.8vw,18px);box-shadow:var(--shadow)}
+  .hero-art img{width:100%;height:auto}
+  .hero-art::after{
+    content:"";position:absolute;left:-14px;bottom:-14px;width:64px;height:64px;
+    border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);
+  }
 
-  .hero{max-width:var(--max);margin:0 auto;padding:clamp(24px,4.4vw,48px) clamp(16px,4vw,40px) clamp(26px,4vw,46px)}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4.5vw,58px);align-items:center}
-  h1{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:-.015em;font-size:clamp(52px,9vw,124px);line-height:.86;margin:0 0 6px}
-  .hero-sub{font-family:var(--display);font-weight:300;font-size:clamp(18px,2.2vw,26px);letter-spacing:.01em;margin:0 0 20px;color:var(--muted)}
-  .hero-figure{margin:0;justify-self:end;width:100%;max-width:430px}
-  .hero-figure .frame{background:var(--mat);padding:clamp(10px,2vw,18px);box-shadow:var(--shadow)}
-  .hero-figure figcaption{margin-top:12px;font-family:var(--display);font-size:12px;letter-spacing:.1em;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+  /* ---------- detail band ---------- */
+  .band{margin:0;line-height:0;overflow:hidden;background:var(--mat)}
+  .band img{width:100%;height:clamp(150px,24vw,330px);object-fit:cover;object-position:center 38%}
 
-  section{max-width:var(--max);margin:0 auto;padding:clamp(34px,5.5vw,68px) clamp(16px,4vw,40px);border-top:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.6vw,30px)}
-  h2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(21px,2.8vw,32px);line-height:1.06;margin:0}
-  .sec-note{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  /* ---------- sections ---------- */
+  section{max-width:var(--max);margin:0 auto;padding:clamp(40px,6vw,84px) clamp(16px,4vw,40px)}
+  .sec-head{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:clamp(14px,2vw,26px);margin-bottom:clamp(24px,3.4vw,40px)}
+  .sec-head h2{
+    font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:-.02em;
+    font-size:clamp(24px,3.4vw,44px);line-height:1;margin:0;
+  }
+  .sec-head::after{content:"";height:1px;background:var(--line);align-self:center}
 
-  /* analysis: sticky image + scrolling list */
-  .an-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:start}
-  .an-media{position:sticky;top:86px}
-  .an-mat{background:var(--mat);padding:clamp(12px,2vw,22px);box-shadow:var(--shadow)}
-  .an-lede{font-size:clamp(18px,1.9vw,21px);margin:0 0 26px;max-width:56ch}
-  .means{margin:0;display:grid;gap:18px}
-  .means > div{display:grid;grid-template-columns:150px 1fr;gap:clamp(12px,2vw,24px);align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line)}
-  .means > div:last-child{border-bottom:0;padding-bottom:0}
-  .means dt{font-family:var(--display);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-  .means dd{margin:0;font-size:16.8px}
+  /* ---------- analysis ---------- */
+  .an{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(24px,4.6vw,64px);align-items:start}
+  .an-art{position:sticky;top:28px;margin:0}
+  .an-art .frame{background:var(--mat);padding:clamp(10px,1.8vw,18px);box-shadow:var(--shadow)}
+  .an-art img{width:100%;height:auto}
+  .an-intro{font-size:clamp(18px,1.9vw,21px);line-height:1.5;margin:0 0 clamp(22px,3vw,34px);max-width:52ch}
+  .an-intro b{font-weight:600}
+  .means{list-style:none;margin:0;padding:0;counter-reset:m}
+  .means li{
+    counter-increment:m;display:grid;grid-template-columns:52px 1fr;gap:clamp(10px,1.6vw,22px);
+    padding:clamp(14px,1.8vw,20px) 0;border-top:1px solid var(--line);
+  }
+  .means li:first-child{border-top:0;padding-top:0}
+  .means .n{
+    font-family:var(--display);font-weight:300;font-size:15px;letter-spacing:-.02em;color:var(--accent);
+    padding-top:2px;
+  }
+  .means h3{
+    font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 5px;
+  }
+  .means p{margin:0;font-size:17px;max-width:58ch}
 
-  /* music */
-  .music-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,58px);align-items:start}
-  .composer{font-family:var(--display);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
-  .music h3{font-family:var(--display);font-weight:300;font-size:clamp(30px,4.4vw,54px);line-height:.98;letter-spacing:-.01em;margin:0 0 14px}
-  .why{font-size:17px;margin:0 0 16px;max-width:46ch}
-  .cues{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-  .cues li{display:grid;grid-template-columns:64px 1fr;gap:14px;font-size:16.4px}
-  .cues .t{font-family:var(--display);font-size:12.5px;letter-spacing:.06em;color:var(--muted);padding-top:3px}
-  .alt{font-size:15.5px;color:var(--muted);margin:20px 0 0;max-width:58ch}
-  .alt b{color:var(--ink);font-weight:600}
-  .track{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"play meta" "seek seek";gap:8px 12px;align-items:center;margin:22px 0 0;padding:14px;background:var(--mat);border:1px solid var(--line)}
-  .play{grid-area:play;width:44px;height:44px;border:1px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+  /* ---------- music ---------- */
+  .music-wrap{background:var(--bg-2)}
+  .pick{
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:start;
+  }
+  .tag{
+    display:inline-block;font-family:var(--body);font-weight:500;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent-ink);background:var(--accent);
+    padding:5px 9px;margin:0 0 18px;
+  }
+  .composer{font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .pick h3{
+    font-family:var(--display);font-weight:500;font-size:clamp(28px,3.6vw,46px);line-height:1.02;
+    letter-spacing:-.03em;margin:0 0 18px;text-transform:uppercase;
+  }
+  .pick h3 span{display:block;font-weight:300;text-transform:none;letter-spacing:-.02em;font-size:.72em;color:var(--muted);margin-top:4px}
+  .why{font-size:17px;margin:0 0 20px;max-width:46ch}
+
+  /* player */
+  .track{display:grid;grid-template-columns:48px 1fr;grid-template-areas:"play meta" "seek seek";gap:10px 14px;align-items:center;padding:16px;background:var(--bg);border:1px solid var(--line);max-width:460px}
+  .play{grid-area:play;width:48px;height:48px;border:0;background:var(--accent);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .15s ease, background .15s ease}
   .play:hover{background:var(--ink)}
-  .play::before{content:"";width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
+  .play:active{transform:scale(.96)}
+  .play::before{content:"";width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--accent-ink);margin-left:3px}
   .play:hover::before{border-left-color:var(--bg)}
-  .play.is-playing::before{width:10px;height:14px;border:0;border-left:3px solid var(--ink);border-right:3px solid var(--ink);margin-left:0}
+  .play.is-playing::before{width:11px;height:14px;border:0;border-left:3px solid var(--accent-ink);border-right:3px solid var(--accent-ink);margin-left:0}
   .play.is-playing:hover::before{border-left-color:var(--bg);border-right-color:var(--bg)}
   .track-meta{grid-area:meta;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-  .track-title{font-family:var(--display);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
-  .track-time{font-family:var(--display);font-size:12px;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
+  .track-title{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .track-time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
   #seek{grid-area:seek;width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
-  .prompt-box{border-left:2px solid var(--accent);padding:2px 0 2px 18px;margin:26px 0 0}
-  .prompt-box .mono{display:block;margin-bottom:6px;color:var(--accent)}
-  .prompt-box code{font-family:var(--serif);font-size:16.5px;color:var(--ink);white-space:pre-wrap}
 
+  .cues-label{font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .cues{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .cues li{
+    display:grid;grid-template-columns:74px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:16.5px;
+  }
+  .cues li:first-child{border-top:0;padding-top:0}
+  .cues .t{font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--accent);padding-top:3px;font-variant-numeric:tabular-nums}
 
-  footer{max-width:var(--max);margin:0 auto;padding:clamp(24px,3.4vw,40px) clamp(16px,4vw,40px) 52px;border-top:1px solid var(--line)}
-  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;font-family:var(--display);font-size:12px;letter-spacing:.06em;color:var(--muted);line-height:1.7}
+  .prompt{margin:24px 0 0;padding:16px 18px;background:var(--bg);border:1px solid var(--line);max-width:520px}
+  .prompt .lbl{display:block;font-weight:600;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .prompt code{font-family:var(--body);font-size:15.5px;line-height:1.5;color:var(--ink);white-space:pre-wrap}
 
-  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:var(--bg);padding:11px 18px;font-family:var(--display);font-size:12.5px;letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
-  #toast.on{opacity:1;transform:translate(-50%,0)}
+  /* second option */
+  .alt-pick{
+    margin-top:clamp(28px,4vw,54px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);
+    display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4.6vw,64px);align-items:start;
+  }
+  .alt-pick .tag{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:4px 8px}
+  .alt-pick h3{
+    font-family:var(--display);font-weight:500;font-size:clamp(22px,2.5vw,32px);line-height:1.06;
+    letter-spacing:-.03em;margin:0 0 12px;text-transform:uppercase;
+  }
+  .listen{
+    display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:12px 16px;
+    font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    background:var(--ink);color:var(--bg);text-decoration:none;transition:background .15s ease, color .15s ease;
+  }
+  .listen:hover{background:var(--accent);color:var(--accent-ink)}
+  .listen::after{content:"\2197";font-size:15px;line-height:1}
+  .mood{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:0}
+  .mood span{display:inline-block;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);color:var(--muted)}
+
+  footer{border-top:1px solid var(--line)}
+  .foot-in{max-width:var(--max);margin:0 auto;padding:clamp(22px,3vw,34px) clamp(16px,4vw,40px) 46px;display:grid;grid-template-columns:1.1fr 1fr;gap:22px;font-size:12.5px;letter-spacing:.04em;color:var(--muted);line-height:1.65}
 
   @media (prefers-reduced-motion:no-preference){
-    .reveal{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
-    .reveal.in{opacity:1;transform:none}
+    .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+    .rv.in{opacity:1;transform:none}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 
   @media (max-width:960px){
-    .hero-grid{grid-template-columns:1fr}
-    .hero-figure{justify-self:start;max-width:340px;order:-1}
-    .an-grid{grid-template-columns:1fr}
-    .an-media{position:static}
-    .music-grid{grid-template-columns:1fr}
+    .hero{grid-template-columns:1fr}
+    .hero-art{justify-self:start;max-width:340px;order:-1}
+    .an{grid-template-columns:1fr}
+    .an-art{position:static;max-width:420px}
+    .pick{grid-template-columns:1fr}
+    .alt-pick{grid-template-columns:1fr}
   }
-  @media (max-width:720px){
-    .bar nav{display:none}
-    .means > div{grid-template-columns:1fr;gap:2px}
-    .cues li{grid-template-columns:58px 1fr}
-    .foot-grid{grid-template-columns:1fr}
+  @media (max-width:640px){
+    .foot-in{grid-template-columns:1fr}
+    .sec-head{grid-template-columns:1fr}
+    .sec-head::after{display:none}
+    .means li{grid-template-columns:40px 1fr}
+    .cues li{grid-template-columns:64px 1fr;gap:12px}
+    .hero-art::after{width:44px;height:44px;left:-10px;bottom:-10px}
   }
-
   @media print{
-    :root{--bg:#fff;--mat:#f3f3f3;--ink:#000;--muted:#444;--line:#bbb;--accent:#000;--accent-ink:#fff;--shadow:none}
-    body{font-size:11pt;background:#fff}
-    .foot-actions,#toast{display:none!important}
-    .hero{padding:0 0 10pt}
-    .hero-grid{grid-template-columns:1fr .55fr;gap:16pt}
-    .hero-figure{max-width:210pt}
+    :root{--bg:#fff;--bg-2:#fff;--mat:#f2f2f2;--ink:#000;--muted:#444;--line:#bbb;--accent:#000;--accent-ink:#fff;--shadow:none}
+    body{font-size:11pt}
+    .hero{padding:0 0 10pt;grid-template-columns:1fr .5fr;gap:16pt}
+    .hero-art{max-width:200pt}
     h1{font-size:40pt}
-    section{padding:12pt 0;max-width:none;border-top:1px solid #bbb}
-    .an-grid{grid-template-columns:minmax(140pt,.55fr) 1fr;gap:16pt}
-    .an-media{position:static}
-    .an-mat{box-shadow:none;border:1px solid #ddd}
-    .means > div{grid-template-columns:130pt 1fr}
-    .music h3{font-size:20pt}
-    .reveal{opacity:1!important;transform:none!important}
+    .band{display:none}
+    section{padding:12pt 0;max-width:none}
+    .an{grid-template-columns:minmax(130pt,.55fr) 1fr;gap:16pt}
+    .an-art{position:static}
+    .an-art .frame{box-shadow:none;border:1px solid #ddd}
+    .music-wrap{background:#fff}
+    .track,.prompt{display:none}
+    .pick,.alt-pick{grid-template-columns:1fr 1fr;gap:16pt}
+    .rv{opacity:1!important;transform:none!important}
   }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="hero-grid">
-    <div>
-      <h1>Монтер</h1>
-      <p class="hero-sub">Олександр Богомазов, 1915 · кубофутуризм</p>
-    </div>
-    <figure class="hero-figure">
-      <div class="frame">
-        <img src="assets/monter.jpg" alt="«Монтер» Олександра Богомазова, 1915: фігура електрика на похилому стовпі серед натягнутих дротів, блідо-фіолетове небо, внизу дахи" width="666" height="699">
-      </div>
-    </figure>
+  <div class="hero-copy">
+    <p class="hero-meta">Олександр Богомазов <b>1915</b></p>
+    <h1>Монтер</h1>
+    <p class="hero-sub">Кубофутуризм. Полотно, олія. Підручник, с. 102.</p>
   </div>
+  <figure class="hero-art">
+    <div class="frame">
+      <img src="assets/monter.jpg" alt="«Монтер» Олександра Богомазова, 1915: фігура електрика на похилому стовпі серед натягнутих дротів, блідо-фіолетове небо, внизу дахи" width="666" height="699">
+    </div>
+  </figure>
 </header>
 
+<figure class="band" aria-hidden="true">
+  <img src="assets/detail-wires.jpg" alt="" width="1100" height="469" loading="lazy">
+</figure>
+
 <section id="analysis">
-  <div class="sec-head">
-    <h2>Що і як зроблено</h2>
-  </div>
-  <div class="an-grid">
-    <div class="an-media">
-      <div class="an-mat">
-        <img src="assets/monter.jpg" alt="Репродукція «Монтера»: погляд знизу, стовп іде по діагоналі, дроти ділять небо на трикутники" width="666" height="699">
+  <div class="sec-head"><h2>Засоби виразності</h2></div>
+  <div class="an">
+    <figure class="an-art">
+      <div class="frame">
+        <img src="assets/monter.jpg" alt="Репродукція «Монтера»: погляд знизу, стовп іде по діагоналі, дроти ділять небо на трикутники" width="666" height="699" loading="lazy">
       </div>
-    </div>
+    </figure>
 
     <div>
-      <p class="an-lede">Погляд знизу, майже з-під землі: людина й стовп ростуть у небо, а дроти перетворюють повітря на креслення.</p>
-      <dl class="means">
-        <div>
-          <dt>Композиція</dt>
-          <dd>Сильна діагональ стовпа йде від нижнього краю вгору. Мережа дротів ділить небо на трикутники, уся вага зібрана внизу, тому фігура здається підвішеною.</dd>
-        </div>
-        <div>
-          <dt>Ритм</dt>
-          <dd>Тонкі лінії перетинаються під різними кутами й задають каркас простору. Товща лінія стовпа тримає цей ритм, не даючи йому розсипатися.</dd>
-        </div>
-        <div>
-          <dt>Лінія</dt>
-          <dd>Дріт і край даху майже графічні, контур постаті розімкнений. Обличчя майже без рис: важлива не людина, а її положення в просторі.</dd>
-        </div>
-        <div>
-          <dt>Форма</dt>
-          <dd>Людина й стовп схематизовані до площин. Рука, плече й спина зведені до кількох зламів, об'єм замінений гранню.</dd>
-        </div>
-        <div>
-          <dt>Колір</dt>
-          <dd>Стримана синьо-фіолетова гама, майже монохром. Вохристий і темно-синій дахи працюють як контрастні плями, білий диск місяця як акцент.</dd>
-        </div>
-        <div>
-          <dt>Простір</dt>
-          <dd>Низька точка зору й різке скорочення дають відчуття висоти. Небо плоске, без градацій, тому глибина тримається тільки на лініях.</dd>
-        </div>
-        <div>
-          <dt>Динаміка</dt>
-          <dd>Руху майже немає, є напруга: натягнуті дроти й нестійка рівновага фігури. Картина показує не крок, а зусилля втриматися.</dd>
-        </div>
-      </dl>
+      <p class="an-intro">Погляд знизу, майже з-під землі: людина й стовп ростуть у небо, а дроти перетворюють повітря на креслення. Головне тут не сюжет, а <b>висота й напруга</b>.</p>
+      <ol class="means">
+        <li>
+          <span class="n">01</span>
+          <div><h3>Композиція</h3><p>Сильна діагональ стовпа йде від нижнього краю вгору. Мережа дротів ділить небо на трикутники, уся вага зібрана внизу, тому фігура здається підвішеною.</p></div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <div><h3>Ритм</h3><p>Тонкі лінії перетинаються під різними кутами й задають каркас простору. Товща лінія стовпа тримає цей ритм, не даючи йому розсипатися.</p></div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <div><h3>Лінія</h3><p>Дріт і край даху майже графічні, контур постаті розімкнений. Обличчя майже без рис: важлива не людина, а її положення в просторі.</p></div>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <div><h3>Форма</h3><p>Людина й стовп схематизовані до площин. Рука, плече й спина зведені до кількох зламів, об'єм замінений гранню.</p></div>
+        </li>
+        <li>
+          <span class="n">05</span>
+          <div><h3>Колір</h3><p>Стримана синьо-фіолетова гама, майже монохром. Вохристий і темно-синій дахи працюють як контрастні плями, білий диск місяця як акцент.</p></div>
+        </li>
+        <li>
+          <span class="n">06</span>
+          <div><h3>Простір</h3><p>Низька точка зору й різке скорочення дають відчуття висоти. Небо плоске, без градацій, тому глибина тримається тільки на лініях.</p></div>
+        </li>
+        <li>
+          <span class="n">07</span>
+          <div><h3>Динаміка</h3><p>Руху майже немає, є напруга: натягнуті дроти й нестійка рівновага фігури. Картина показує не крок, а зусилля втриматися.</p></div>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
+<div class="music-wrap">
 <section id="music">
-  <div class="sec-head">
-    <h2>Музика для озвучення</h2>
-  </div>
-  <div class="music">
-    <div class="music-grid">
-      <div>
-        <p class="composer">Олександр Скрябін, 1910</p>
-        <h3>Прометей.<br>Поема вогню</h3>
-        <p class="why">Довге сходження до кульмінації й «електричне» світло. Скрябін писав цю річ зі світловою партією, тому вона майже буквально озвучує дроти під напругою.</p>
-        <div class="track">
-          <button class="play" id="playBtn" type="button" aria-label="Відтворити трек"></button>
-          <div class="track-meta">
-            <span class="track-title">Електрична напруга</span>
-            <span class="track-time" id="trackTime">0:00 / 0:00</span>
-          </div>
-          <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Перемотування треку">
+  <div class="sec-head"><h2>Музика для озвучення</h2></div>
+
+  <div class="pick">
+    <div>
+      <span class="tag">Основний варіант</span>
+      <p class="composer">Олександр Скрябін, 1910</p>
+      <h3>Прометей <span>Поема вогню</span></h3>
+      <p class="why">Довге сходження до кульмінації й «електричне» світло. Скрябін писав цю річ зі світловою партією, тому вона майже буквально озвучує дроти під напругою.</p>
+      <div class="track">
+        <button class="play" id="playBtn" type="button" aria-label="Відтворити трек"></button>
+        <div class="track-meta">
+          <span class="track-title">Електрична напруга</span>
+          <span class="track-time" id="trackTime">0:00 / 0:00</span>
         </div>
-        <audio id="audio" src="assets/electrychna-napruha.mp3" preload="metadata"></audio>
-        <p class="alt">Інший варіант: <b>Б. Лятошинський, Симфонія № 3</b>, той самий уривок, який підручник пропонує послухати на с. 103.</p>
+        <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Перемотування треку">
       </div>
-      <div>
-        <ul class="cues">
-          <li><span class="t">≈0:00</span><span>Тихий «містичний акорд» і тремоло. Напруга тільки збирається, як перед дотиком до проводу.</span></li>
-          <li><span class="t">≈6:00</span><span>Поступове підсилення, входять мідні. Дріт натягується, лінія на полотні стає тугішою.</span></li>
-          <li><span class="t">≈18:00</span><span>Фінальна кульмінація зі світловою партією. Місяць над стовпом і повне світло.</span></li>
-        </ul>
-        <div class="prompt-box">
-          <span class="mono">Промт для генерації музики</span>
-          <code>ранній модернізм, 1910-ті: струнні тремоло, повільне крещендо, мідні вступають на середині, дисонансні акорди, відчуття електричної напруги й висоти, без ударних, 1:30, інструментал</code>
-        </div>
+      <audio id="audio" src="assets/electrychna-napruha.mp3" preload="metadata"></audio>
+    </div>
+    <div>
+      <p class="cues-label">Як слухати</p>
+      <ul class="cues">
+        <li><span class="t">0:00</span><span>Тихий «містичний акорд» і тремоло. Напруга тільки збирається, як перед дотиком до проводу.</span></li>
+        <li><span class="t">6:00</span><span>Поступове підсилення, входять мідні. Дріт натягується, лінія на полотні стає тугішою.</span></li>
+        <li><span class="t">18:00</span><span>Фінальна кульмінація зі світловою партією. Місяць над стовпом і повне світло.</span></li>
+      </ul>
+      <div class="prompt">
+        <span class="lbl">Промт для генерації музики</span>
+        <code>ранній модернізм, 1910-ті: струнні тремоло, повільне крещендо, мідні вступають на середині, дисонансні акорди, відчуття електричної напруги й висоти, без ударних, 1:30, інструментал</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt-pick" id="alt">
+    <div>
+      <span class="tag">Другий варіант</span>
+      <p class="composer">Борис Лятошинський, 1951</p>
+      <h3>Симфонія № 3</h3>
+      <p class="why">Той самий уривок, який підручник пропонує послухати на с. 103. Сувора, тривожна музика з різкими контрастами: вона додає «Монтеру» відчуття грози, що насувається над містом.</p>
+      <a class="listen" href="https://www.youtube.com/watch?v=c3abzxh_1hU" target="_blank" rel="noopener">Слухати на YouTube</a>
+    </div>
+    <div>
+      <p class="cues-label">Настрій і як слухати</p>
+      <ul class="mood">
+        <li><span>Тривожний</span></li>
+        <li><span>Суворий</span></li>
+        <li><span>Поривчастий</span></li>
+        <li><span>Трагічний</span></li>
+      </ul>
+      <ul class="cues">
+        <li><span class="t">Початок</span><span>Низькі струнні, похмура зосереджена тема. Небо над стовпом темніє.</span></li>
+        <li><span class="t">Середина</span><span>Різкі підйоми, мідні й ударні: натягнуті дроти дзвенять на вітрі.</span></li>
+        <li><span class="t">Фінал</span><span>Трагічна кульмінація й довге затихання. Фігура на стовпі лишається сама.</span></li>
+      </ul>
+      <div class="prompt">
+        <span class="lbl">Промт для генерації музики</span>
+        <code>український симфонізм 1950-х: низькі струнні, похмура тема, різкі контрасти й наростання мідних, трагічна кульмінація, безрадісний фінал, 2:00, симфонічний оркестр</code>
       </div>
     </div>
   </div>
 </section>
-
-
+</div>
 
 <footer>
-  <div class="foot-actions">
-    <button class="btn" id="copyBtn" type="button">Скопіювати відповідь</button>
-    <button class="btn" id="printBtn" type="button">Друк</button>
-  </div>
-  <div class="foot-grid">
+  <div class="foot-in">
     <span>Джерело: «Мистецтво», підручник інтегрованого курсу для 9 класу, Л. Г. Кондратова, 2026, § 13, с. 102-103.</span>
     <span>Твір Олександра Богомазова перебуває в суспільному надбанні. Сторінка зроблена для домашньої роботи.</span>
   </div>
 </footer>
 
-<div id="toast" role="status" aria-live="polite">Скопійовано</div>
-
 <script>
 (function () {
   "use strict";
-
-  var ANSWER = [
-    "Олександр Богомазов. «Монтер», 1915. Кубофутуризм (репродукція в підручнику, с. 102).",
-    "",
-    "Що зображено: електрик на високому стовпі серед натягнутих дротів. Погляд знизу, майже з-під землі, тому фігура й стовп ростуть у небо.",
-    "",
-    "Основні засоби виразності:",
-    "1. Композиція: сильна діагональ стовпа йде від нижнього краю вгору, мережа дротів ділить небо на трикутники, уся вага зібрана внизу.",
-    "2. Ритм: тонкі лінії перетинаються під різними кутами й задають каркас простору, товща лінія стовпа тримає цей ритм.",
-    "3. Лінія: дріт і край даху майже графічні, контур постаті розімкнений, обличчя майже без рис.",
-    "4. Форма: людина й стовп схематизовані до площин, рука й плече зведені до кількох зламів.",
-    "5. Колір: стримана синьо-фіолетова гама, вохристий і темно-синій дахи як контраст, білий диск місяця як акцент.",
-    "6. Простір: низька точка зору й різке скорочення дають відчуття висоти, небо плоске, без градацій.",
-    "7. Динаміка: руху майже немає, є напруга в натягнутих дротах і нестійкій рівновазі фігури.",
-    "",
-    "Музика для озвучення: О. Скрябін, «Прометей. Поема вогню» (1910).",
-    "Чому саме вона: довге сходження до кульмінації й електричне світло тримають ту саму напругу, що й дроти над головою.",
-    "Як слухати: 0:00 тихий містичний акорд і тремоло, напруга тільки збирається; 6:00 поступове підсилення, входять мідні; 18:00 фінальна кульмінація зі світловою партією.",
-    "Записаний трек за цим описом: «Електрична напруга» (є на сторінці).",
-    "Інший варіант: Б. Лятошинський, Симфонія № 3 (уривок, який підручник пропонує на с. 103).",
-    "",
-    "Висновок: у «Монтері» Богомазов передає не сюжет, а напругу висоти, тому музика тут не прикраса, а друга мова картини."
-  ].join("\n");
-
-  var toast = document.getElementById("toast");
-  var toastTimer = null;
-
-  function showToast(text) {
-    toast.textContent = text;
-    toast.classList.add("on");
-    if (toastTimer) { clearTimeout(toastTimer); }
-    toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 2400);
-  }
-
-  function legacyCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.top = "-1000px";
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    showToast(ok ? "Відповідь у буфері" : "Виділи текст вручну");
-  }
-
-  document.getElementById("copyBtn").addEventListener("click", function () {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(ANSWER).then(function () {
-        showToast("Відповідь у буфері");
-      }).catch(function () { legacyCopy(ANSWER); });
-    } else {
-      legacyCopy(ANSWER);
-    }
-  });
-
-  document.getElementById("printBtn").addEventListener("click", function () {
-    window.print();
-  });
 
   var audio = document.getElementById("audio");
   var playBtn = document.getElementById("playBtn");
@@ -363,17 +398,20 @@
   });
   audio.addEventListener("ended", function () {
     playBtn.classList.remove("is-playing");
+    playBtn.setAttribute("aria-label", "Відтворити трек");
     seek.value = "0";
   });
   audio.addEventListener("loadedmetadata", paint);
+  audio.addEventListener("durationchange", paint);
   audio.addEventListener("timeupdate", paint);
+  if (audio.readyState >= 1) { paint(); }
 
   seek.addEventListener("input", function () {
     var d = audio.duration || 0;
     if (d > 0) { audio.currentTime = (Number(seek.value) / 100) * d; paint(); }
   });
 
-  var items = document.querySelectorAll(".reveal");
+  var items = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
