@@ -143,7 +143,8 @@
   .track-meta{grid-area:meta;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
   .track-title{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
   .track-time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-  #seek{grid-area:seek;width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
+  .seek{grid-area:seek;width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
+  .track audio{display:none}
 
   .cues-label{font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
   .cues{list-style:none;margin:0;padding:0;display:grid;gap:0}
@@ -167,13 +168,6 @@
     font-family:var(--display);font-weight:500;font-size:clamp(22px,2.5vw,32px);line-height:1.06;
     letter-spacing:-.03em;margin:0 0 12px;text-transform:uppercase;
   }
-  .listen{
-    display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:12px 16px;
-    font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
-    background:var(--ink);color:var(--bg);text-decoration:none;transition:background .15s ease, color .15s ease;
-  }
-  .listen:hover{background:var(--accent);color:var(--accent-ink)}
-  .listen::after{content:"\2197";font-size:15px;line-height:1}
   .mood{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:0}
   .mood span{display:inline-block;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);color:var(--muted)}
 
@@ -226,7 +220,7 @@
   <div class="hero-copy">
     <p class="hero-meta">Олександр Богомазов <b>1915</b></p>
     <h1>Монтер</h1>
-    <p class="hero-sub">Кубофутуризм. Полотно, олія. Підручник, с. 102.</p>
+    <p class="hero-sub">Кубофутуризм. Полотно, олія.</p>
   </div>
   <figure class="hero-art">
     <div class="frame">
@@ -249,35 +243,35 @@
     </figure>
 
     <div>
-      <p class="an-intro">Погляд знизу, майже з-під землі: людина й стовп ростуть у небо, а дроти перетворюють повітря на креслення. Головне тут не сюжет, а <b>висота й напруга</b>.</p>
+      <p class="an-intro">Погляд знизу: людина й стовп ростуть у небо, а дроти ділять повітря, мов креслення. Головне тут не сюжет, а <b>висота й напруга</b>.</p>
       <ol class="means">
         <li>
           <span class="n">01</span>
-          <div><h3>Композиція</h3><p>Сильна діагональ стовпа йде від нижнього краю вгору. Мережа дротів ділить небо на трикутники, уся вага зібрана внизу, тому фігура здається підвішеною.</p></div>
+          <div><h3>Композиція</h3><p>Діагональ стовпа йде від низу вгору, дроти ділять небо на трикутники, вага зібрана внизу.</p></div>
         </li>
         <li>
           <span class="n">02</span>
-          <div><h3>Ритм</h3><p>Тонкі лінії перетинаються під різними кутами й задають каркас простору. Товща лінія стовпа тримає цей ритм, не даючи йому розсипатися.</p></div>
+          <div><h3>Ритм</h3><p>Тонкі лінії перетинаються під різними кутами, товста лінія стовпа тримає ритм.</p></div>
         </li>
         <li>
           <span class="n">03</span>
-          <div><h3>Лінія</h3><p>Дріт і край даху майже графічні, контур постаті розімкнений. Обличчя майже без рис: важлива не людина, а її положення в просторі.</p></div>
+          <div><h3>Лінія</h3><p>Дріт і край даху графічні, контур постаті розімкнений, обличчя без рис.</p></div>
         </li>
         <li>
           <span class="n">04</span>
-          <div><h3>Форма</h3><p>Людина й стовп схематизовані до площин. Рука, плече й спина зведені до кількох зламів, об'єм замінений гранню.</p></div>
+          <div><h3>Форма</h3><p>Людина й стовп зведені до площин, об'єм замінений гранню.</p></div>
         </li>
         <li>
           <span class="n">05</span>
-          <div><h3>Колір</h3><p>Стримана синьо-фіолетова гама, майже монохром. Вохристий і темно-синій дахи працюють як контрастні плями, білий диск місяця як акцент.</p></div>
+          <div><h3>Колір</h3><p>Синьо-фіолетова гама, вохристий і темно-синій дахи як контраст, білий місяць як акцент.</p></div>
         </li>
         <li>
           <span class="n">06</span>
-          <div><h3>Простір</h3><p>Низька точка зору й різке скорочення дають відчуття висоти. Небо плоске, без градацій, тому глибина тримається тільки на лініях.</p></div>
+          <div><h3>Простір</h3><p>Низька точка зору й різке скорочення дають висоту, небо плоске, без градацій.</p></div>
         </li>
         <li>
           <span class="n">07</span>
-          <div><h3>Динаміка</h3><p>Руху майже немає, є напруга: натягнуті дроти й нестійка рівновага фігури. Картина показує не крок, а зусилля втриматися.</p></div>
+          <div><h3>Динаміка</h3><p>Руху немає, є напруга: натягнуті дроти й нестійка рівновага фігури.</p></div>
         </li>
       </ol>
     </div>
@@ -293,23 +287,23 @@
       <span class="tag">Основний варіант</span>
       <p class="composer">Олександр Скрябін, 1910</p>
       <h3>Прометей <span>Поема вогню</span></h3>
-      <p class="why">Довге сходження до кульмінації й «електричне» світло. Скрябін писав цю річ зі світловою партією, тому вона майже буквально озвучує дроти під напругою.</p>
+      <p class="why">Довге сходження до кульмінації й електричне світло: майже буквально дроти під напругою.</p>
       <div class="track">
-        <button class="play" id="playBtn" type="button" aria-label="Відтворити трек"></button>
+        <button class="play" type="button" aria-label="Відтворити трек"></button>
         <div class="track-meta">
           <span class="track-title">Електрична напруга</span>
-          <span class="track-time" id="trackTime">0:00 / 0:00</span>
+          <span class="track-time">0:00 / 0:00</span>
         </div>
-        <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Перемотування треку">
+        <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Перемотування треку">
+        <audio src="assets/electrychna-napruha.mp3" preload="metadata"></audio>
       </div>
-      <audio id="audio" src="assets/electrychna-napruha.mp3" preload="metadata"></audio>
     </div>
     <div>
       <p class="cues-label">Як слухати</p>
       <ul class="cues">
-        <li><span class="t">0:00</span><span>Тихий «містичний акорд» і тремоло. Напруга тільки збирається, як перед дотиком до проводу.</span></li>
-        <li><span class="t">6:00</span><span>Поступове підсилення, входять мідні. Дріт натягується, лінія на полотні стає тугішою.</span></li>
-        <li><span class="t">18:00</span><span>Фінальна кульмінація зі світловою партією. Місяць над стовпом і повне світло.</span></li>
+        <li><span class="t">0:00</span><span>Тихий містичний акорд і тремоло: напруга збирається.</span></li>
+        <li><span class="t">6:00</span><span>Підсилення, входять мідні: дріт натягується.</span></li>
+        <li><span class="t">18:00</span><span>Кульмінація зі світловою партією: місяць над стовпом.</span></li>
       </ul>
       <div class="prompt">
         <span class="lbl">Промт для генерації музики</span>
@@ -323,8 +317,16 @@
       <span class="tag">Другий варіант</span>
       <p class="composer">Борис Лятошинський, 1951</p>
       <h3>Симфонія № 3</h3>
-      <p class="why">Той самий уривок, який підручник пропонує послухати на с. 103. Сувора, тривожна музика з різкими контрастами: вона додає «Монтеру» відчуття грози, що насувається над містом.</p>
-      <a class="listen" href="https://www.youtube.com/watch?v=c3abzxh_1hU" target="_blank" rel="noopener">Слухати на YouTube</a>
+      <p class="why">Той самий уривок, який підручник пропонує на с. 103. Сувора, тривожна музика з різкими контрастами.</p>
+      <div class="track">
+        <button class="play" type="button" aria-label="Відтворити трек"></button>
+        <div class="track-meta">
+          <span class="track-title">Симфонія № 3, уривок</span>
+          <span class="track-time">0:00 / 0:00</span>
+        </div>
+        <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Перемотування треку">
+        <audio src="assets/liatoshynsky.mp3" preload="metadata"></audio>
+      </div>
     </div>
     <div>
       <p class="cues-label">Настрій і як слухати</p>
@@ -335,13 +337,13 @@
         <li><span>Трагічний</span></li>
       </ul>
       <ul class="cues">
-        <li><span class="t">Початок</span><span>Низькі струнні, похмура зосереджена тема. Небо над стовпом темніє.</span></li>
-        <li><span class="t">Середина</span><span>Різкі підйоми, мідні й ударні: натягнуті дроти дзвенять на вітрі.</span></li>
-        <li><span class="t">Фінал</span><span>Трагічна кульмінація й довге затихання. Фігура на стовпі лишається сама.</span></li>
+        <li><span class="t">Початок</span><span>Низькі струнні, похмура зосереджена тема.</span></li>
+        <li><span class="t">Середина</span><span>Різкі підйоми, мідні й ударні: дроти дзвенять.</span></li>
+        <li><span class="t">Фінал</span><span>Трагічна кульмінація й довге затихання.</span></li>
       </ul>
       <div class="prompt">
         <span class="lbl">Промт для генерації музики</span>
-        <code>український симфонізм 1950-х: низькі струнні, похмура тема, різкі контрасти й наростання мідних, трагічна кульмінація, безрадісний фінал, 2:00, симфонічний оркестр</code>
+        <code>український симфонізм 1950-х: низькі струнні, похмура тема, різкі контрасти, мідні, трагічна кульмінація, 2:00, оркестр</code>
       </div>
     </div>
   </div>
@@ -350,19 +352,14 @@
 
 <footer>
   <div class="foot-in">
-    <span>Джерело: «Мистецтво», підручник інтегрованого курсу для 9 класу, Л. Г. Кондратова, 2026, § 13, с. 102-103.</span>
-    <span>Твір Олександра Богомазова перебуває в суспільному надбанні. Сторінка зроблена для домашньої роботи.</span>
+    <span>Джерело: «Мистецтво», 9 клас, Л. Г. Кондратова, 2026, § 13, с. 102-103.</span>
+    <span>Твори Богомазова в суспільному надбанні. Лятошинський: уривок 2:00 із запису на SoundCloud.</span>
   </div>
 </footer>
 
 <script>
 (function () {
   "use strict";
-
-  var audio = document.getElementById("audio");
-  var playBtn = document.getElementById("playBtn");
-  var seek = document.getElementById("seek");
-  var timeLabel = document.getElementById("trackTime");
 
   function fmt(t) {
     if (!isFinite(t) || t < 0) { t = 0; }
@@ -371,45 +368,55 @@
     return m + ":" + (sec < 10 ? "0" : "") + sec;
   }
 
-  function paint() {
-    var d = audio.duration || 0;
-    timeLabel.textContent = fmt(audio.currentTime) + " / " + fmt(d);
-    if (d > 0) { seek.value = String((audio.currentTime / d) * 100); }
+  function initPlayer(root) {
+    var audio = root.querySelector("audio");
+    var btn = root.querySelector(".play");
+    var seek = root.querySelector(".seek");
+    var label = root.querySelector(".track-time");
+
+    function paint() {
+      var d = audio.duration || 0;
+      label.textContent = fmt(audio.currentTime) + " / " + fmt(d);
+      if (d > 0) { seek.value = String((audio.currentTime / d) * 100); }
+    }
+
+    btn.addEventListener("click", function () {
+      if (audio.paused) {
+        audio.play().catch(function () {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", function () {
+      document.querySelectorAll(".track audio").forEach(function (other) {
+        if (other !== audio && !other.paused) { other.pause(); }
+      });
+      btn.classList.add("is-playing");
+      btn.setAttribute("aria-label", "Пауза");
+    });
+    audio.addEventListener("pause", function () {
+      btn.classList.remove("is-playing");
+      btn.setAttribute("aria-label", "Відтворити трек");
+    });
+    audio.addEventListener("ended", function () {
+      btn.classList.remove("is-playing");
+      btn.setAttribute("aria-label", "Відтворити трек");
+      seek.value = "0";
+    });
+    audio.addEventListener("loadedmetadata", paint);
+    audio.addEventListener("durationchange", paint);
+    audio.addEventListener("timeupdate", paint);
+
+    seek.addEventListener("input", function () {
+      var d = audio.duration || 0;
+      if (d > 0) { audio.currentTime = (Number(seek.value) / 100) * d; paint(); }
+    });
+
+    if (audio.readyState >= 1) { paint(); }
   }
 
-  playBtn.addEventListener("click", function () {
-    if (audio.paused) {
-      audio.play().then(function () {
-        playBtn.classList.add("is-playing");
-        playBtn.setAttribute("aria-label", "Пауза");
-      }).catch(function () {});
-    } else {
-      audio.pause();
-    }
-  });
-
-  audio.addEventListener("play", function () {
-    playBtn.classList.add("is-playing");
-    playBtn.setAttribute("aria-label", "Пауза");
-  });
-  audio.addEventListener("pause", function () {
-    playBtn.classList.remove("is-playing");
-    playBtn.setAttribute("aria-label", "Відтворити трек");
-  });
-  audio.addEventListener("ended", function () {
-    playBtn.classList.remove("is-playing");
-    playBtn.setAttribute("aria-label", "Відтворити трек");
-    seek.value = "0";
-  });
-  audio.addEventListener("loadedmetadata", paint);
-  audio.addEventListener("durationchange", paint);
-  audio.addEventListener("timeupdate", paint);
-  if (audio.readyState >= 1) { paint(); }
-
-  seek.addEventListener("input", function () {
-    var d = audio.duration || 0;
-    if (d > 0) { audio.currentTime = (Number(seek.value) / 100) * d; paint(); }
-  });
+  document.querySelectorAll(".track").forEach(initPlayer);
 
   var items = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window) {
