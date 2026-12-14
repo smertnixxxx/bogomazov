@@ -115,9 +115,7 @@
 
   /* ---------- music ---------- */
   .music-wrap{background:var(--bg-2)}
-  .pick{
-    display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:start;
-  }
+  .pick,.alt-pick > div:first-child{max-width:560px}
   .tag{
     display:inline-block;font-family:var(--body);font-weight:500;font-size:11.5px;letter-spacing:.16em;
     text-transform:uppercase;color:var(--accent-ink);background:var(--accent);
@@ -129,7 +127,6 @@
     letter-spacing:-.03em;margin:0 0 18px;text-transform:uppercase;
   }
   .pick h3 span{display:block;font-weight:300;text-transform:none;letter-spacing:-.02em;font-size:.72em;color:var(--muted);margin-top:4px}
-  .why{font-size:17px;margin:0 0 20px;max-width:46ch}
 
   /* player */
   .track{display:grid;grid-template-columns:48px 1fr;grid-template-areas:"play meta" "seek seek";gap:10px 14px;align-items:center;padding:16px;background:var(--bg);border:1px solid var(--line);max-width:460px}
@@ -146,22 +143,14 @@
   .seek{grid-area:seek;width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
   .track audio{display:none}
 
-  .cues-label{font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
-  .cues{list-style:none;margin:0;padding:0;display:grid;gap:0}
-  .cues li{
-    display:grid;grid-template-columns:74px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:16.5px;
-  }
-  .cues li:first-child{border-top:0;padding-top:0}
-  .cues .t{font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--accent);padding-top:3px;font-variant-numeric:tabular-nums}
-
   .prompt{margin:24px 0 0;padding:16px 18px;background:var(--bg);border:1px solid var(--line);max-width:520px}
   .prompt .lbl{display:block;font-weight:600;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
   .prompt code{font-family:var(--body);font-size:15.5px;line-height:1.5;color:var(--ink);white-space:pre-wrap}
 
   /* second option */
   .alt-pick{
-    margin-top:clamp(28px,4vw,54px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);
-    display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4.6vw,64px);align-items:start;
+    margin-top:clamp(30px,4.4vw,56px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);
+    max-width:560px;
   }
   .alt-pick .tag{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:4px 8px}
   .alt-pick h3{
@@ -297,18 +286,6 @@
         <audio src="assets/electrychna-napruha.mp3" preload="metadata"></audio>
       </div>
     </div>
-    <div>
-      <p class="cues-label">Як слухати</p>
-      <ul class="cues">
-        <li><span class="t">0:00</span><span>Тихий містичний акорд і тремоло: напруга збирається.</span></li>
-        <li><span class="t">6:00</span><span>Підсилення, входять мідні: дріт натягується.</span></li>
-        <li><span class="t">18:00</span><span>Кульмінація зі світловою партією: місяць над стовпом.</span></li>
-      </ul>
-      <div class="prompt">
-        <span class="lbl">Промт для генерації музики</span>
-        <code>ранній модернізм, 1910-ті: струнні тремоло, повільне крещендо, мідні вступають на середині, дисонансні акорди, відчуття електричної напруги й висоти, без ударних, 1:30, інструментал</code>
-      </div>
-    </div>
   </div>
 
   <div class="alt-pick" id="alt">
@@ -324,24 +301,6 @@
         </div>
         <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Перемотування треку">
         <audio src="assets/liatoshynsky.mp3" preload="metadata"></audio>
-      </div>
-    </div>
-    <div>
-      <p class="cues-label">Настрій і як слухати</p>
-      <ul class="mood">
-        <li><span>Тривожний</span></li>
-        <li><span>Суворий</span></li>
-        <li><span>Поривчастий</span></li>
-        <li><span>Трагічний</span></li>
-      </ul>
-      <ul class="cues">
-        <li><span class="t">Початок</span><span>Низькі струнні, похмура зосереджена тема.</span></li>
-        <li><span class="t">Середина</span><span>Різкі підйоми, мідні й ударні: дроти дзвенять.</span></li>
-        <li><span class="t">Фінал</span><span>Трагічна кульмінація й довге затихання.</span></li>
-      </ul>
-      <div class="prompt">
-        <span class="lbl">Промт для генерації музики</span>
-        <code>український симфонізм 1950-х: низькі струнні, похмура тема, різкі контрасти, мідні, трагічна кульмінація, 2:00, оркестр</code>
       </div>
     </div>
   </div>
